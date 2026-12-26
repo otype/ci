@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Checks the repo's files; needs no secrets. Same command locally and in CI.
+# Linters: .pre-commit-config.yaml. The repo's own tests: executable scripts/test.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+uvx pre-commit@4.7.0 run --all-files --show-diff-on-failure
+if [[ -x scripts/test ]]; then scripts/test; fi
+echo OK
