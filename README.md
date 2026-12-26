@@ -1,6 +1,7 @@
 # ci
 
-One check setup for all repos: every repo has a `./check` script, run locally and by CI.
+A shared check setup: a repo that uses this workflow must have an executable `./check` script in its root.
+CI runs that script; run the same one locally.
 
 ## Add it to a repo
 1. Copy the contents of `template/` into the repo (hidden files included).
